@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row pt-4 fade-in">
+    <div class="col-12 mb-4">
+        <h2 class="fw-bold text-white mb-1"><i class="fa-solid fa-chart-line text-primary me-2"></i> System Analytics</h2>
+        <p class="text-light-gray mb-0">Global traffic and performance metrics</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="col-md-6 mb-4">
+        <div class="glass-card rounded-4 p-4 shadow-lg text-center h-100 hover-lift">
+            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                <i class="fa-solid fa-link fa-2x text-primary"></i>
+            </div>
+            <h5 class="text-secondary text-uppercase fw-bold fs-6 tracking-wide">Total Links Created</h5>
+            <h1 class="display-4 fw-bold text-white mb-0">{{ stats.total_links }}</h1>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="glass-card rounded-4 p-4 shadow-lg text-center h-100 hover-lift">
+            <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                <i class="fa-solid fa-hand-pointer fa-2x text-success"></i>
+            </div>
+            <h5 class="text-secondary text-uppercase fw-bold fs-6 tracking-wide">Total Global Clicks</h5>
+            <h1 class="display-4 fw-bold text-white mb-0">{{ stats.total_clicks }}</h1>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="col-12 mt-3 mb-5">
+        <div class="glass-card rounded-4 p-4 shadow-lg">
+            <h5 class="text-white mb-4">Click Distribution (Demo Data)</h5>
+            <div style="height: 300px; position: relative;">
+                <canvas id="analyticsChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('analyticsChart').getContext('2d');
+        
+        // Setup gradients
+        let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(59, 130, 246, 0.5)'); // primary blue
+        gradient.addColorStop(1, 'rgba(59, 130, 246, 0.0)');
+        
+        // We will mock some historical data for demo purposes since we don't have historical DB stats tracking
+        const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const data = [12, 19, {{ stats.total_clicks // 2 }}, 5, 2, 3, {{ stats.total_clicks }}];
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Clicks per Day',
+                    data: data,
+                    borderColor: '#3b82f6',
+                    backgroundColor: gradient,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#3b82f6',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        padding: 10,
+                        displayColors: false,
+                        cornerRadius: 8,
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)',
+                            drawBorder: false,
+                        },
+                        ticks: {
+                            color: '#94a3b8'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false,
+                            drawBorder: false,
+                        },
+                        ticks: {
+                            color: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

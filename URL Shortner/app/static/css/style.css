@@ -1,0 +1,194 @@
+/* Base and Reset */
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --primary: #3b82f6;
+    --accent: #8b5cf6;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+body.dark-theme {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 0;
+}
+
+/* Utilities */
+.text-light-gray { color: var(--text-muted); }
+.min-vh-75 { min-height: 75vh; }
+.tracking-wide { letter-spacing: 0.05em; }
+.fs-7 { font-size: 0.85rem; }
+
+/* Background Blur Orbs */
+.bg-blur {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    opacity: 0.5;
+}
+
+.cirle-1 {
+    top: -10%;
+    left: -10%;
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+}
+
+.cirle-2 {
+    bottom: 10%;
+    right: -5%;
+    width: 30vw;
+    height: 30vw;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+}
+
+/* Glassmorphism Components */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+}
+
+.border-gradient-wrapper {
+    position: relative;
+    border-radius: 0.5rem;
+    background: linear-gradient(to right, var(--card-bg), var(--card-bg)) padding-box,
+                linear-gradient(135deg, var(--primary), var(--accent)) border-box;
+    border: 1px solid transparent;
+}
+
+/* Typography Enhancements */
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary), #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.brand-glow {
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+/* Inputs & Forms */
+.form-control:focus, .form-select:focus {
+    box-shadow: none;
+    background-color: var(--bg-dark);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+}
+
+.btn-glow {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+}
+
+/* Navigation */
+.nav-hover {
+    position: relative;
+    color: var(--text-muted) !important;
+    transition: color 0.3s ease;
+}
+
+.nav-hover:hover, .nav-hover.active {
+    color: var(--text-main) !important;
+}
+
+.nav-hover::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: var(--primary);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-hover:hover::after, .nav-hover.active::after {
+    width: 100%;
+}
+
+/* Tables */
+.custom-table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.02);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+}
+
+.custom-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+/* Animations */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.pop-in {
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
